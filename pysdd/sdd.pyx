@@ -1235,6 +1235,10 @@ cdef class Vtree:
                 else:
                     var_order_c = array.array('q', var_order)
 
+                if (var_count_c < 1 or len(var_order_c) != var_count_c
+                        or set(var_order_c) != set(range(1, var_count_c + 1))):
+                    raise ValueError("var_order must be a permutation of the integers from 1 to var_count")
+
                 self._vtree = sddapi_c.sdd_vtree_new_with_var_order(var_count_c, &var_order_c[0], vtree_type_c)
                 if self._vtree is NULL:
                     raise MemoryError("Could not create Vtree")
